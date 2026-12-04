@@ -174,7 +174,8 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#v1.1.3-build-005" id="toc-v1.1.3-build-005" class="nav-link active" data-scroll-target="#v1.1.3-build-005">2026-11-18 v1.1.3 build 005</a></li>
+  <li><a href="#v1.1.4-build-006" id="toc-v1.1.4-build-006" class="nav-link active" data-scroll-target="#v1.1.4-build-006">2026-12-01 v1.1.4 build 006</a></li>
+  <li><a href="#v1.1.3-build-005" id="toc-v1.1.3-build-005" class="nav-link" data-scroll-target="#v1.1.3-build-005">2026-11-18 v1.1.3 build 005</a></li>
   <li><a href="#v1.1.2-build-004" id="toc-v1.1.2-build-004" class="nav-link" data-scroll-target="#v1.1.2-build-004">2026-11-17 v1.1.2 build 004</a></li>
   <li><a href="#v1.1.0-build-002" id="toc-v1.1.0-build-002" class="nav-link" data-scroll-target="#v1.1.0-build-002">2026-11-09 v1.1.0 build 002</a></li>
   <li><a href="#v1.0.0-build-001" id="toc-v1.0.0-build-001" class="nav-link" data-scroll-target="#v1.0.0-build-001">2026-11-02 v1.0.0 build 001</a></li>
@@ -203,6 +204,24 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<ul>
+<li>feature: new “Leonitus WEC already exists?” checkbox and Existing power [kW] to model the existing plant</li>
+</ul>
+<section id="v1.1.4-build-006" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="v1.1.4-build-006">2026-12-01 v1.1.4 build 006</h2>
+<ul>
+<li>feature: waste treatment reactors operate at the electrical time step (1 h) instead of daily; maintenance, preheating and the starting surge are placed in the exact hours, and the hourly hydrogen and heat of the reactors are averaged over the hydrogen and heat sampling time</li>
+<li>feature: validation of the minimal obligatory operation of waste treatment reactors: existing and minimal reactor sizes must have enough available waste, enough waste storage capacity and enough demand for non-green hydrogen</li>
+<li>feature: new look in the NACHIP colours: navy sidebar and menu bar, “Step 1/2/3” section titles with short hints, a centered welcome screen, and the scenario name, a summary and striped tables on the results page</li>
+<li>feature: opening a project shows its first scenario, and new and duplicated scenarios open right away; deleting the scenario on screen switches to another scenario, and a project without scenarios shows an “Add new scenario” button</li>
+<li>feature: solved scenarios have a “View results” button and a note that their inputs are locked (duplicate the scenario to try other inputs)</li>
+<li>feature: “Reset Zoom” in charts fits the y axis to the visible series only (series hidden in the legend are ignored), up to 105 % of the largest value</li>
+<li>bug: hydrogen produced by waste treatment reactors was repeated from daily values instead of following the reactor operation in the hydrogen and heat balances and in the results</li>
+<li>bug: the application kept running in the background after an open project was closed, because the exit prompt was called again while the application was closing</li>
+<li>docs: user manual of the waste treatment plant updated (hourly operation, use of produced hydrogen, hydrogen outlet pressure, minimum reactor size)</li>
+<li>build: the release workflow of the NACHIP branch runs only for pull requests into NACHIP and builds only NACHIP DST; HyEfRe DST is built by the workflow of the HYEFRE branch</li>
+</ul>
+</section>
 <section id="v1.1.3-build-005" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="v1.1.3-build-005">2026-11-18 v1.1.3 build 005</h2>
 <ul>

@@ -1680,10 +1680,12 @@ If such a configuration is optimized, the tool displays an error message and the
 </section>
 <section id="sec-lwec" class="level3" data-number="4.2.7">
 <h3 data-number="4.2.7" class="anchored" data-anchor-id="sec-lwec"><span class="header-section-number">4.2.7</span> Leonitus wave energy converter</h3>
-<p>The <strong>Leonitus wave energy converter</strong> (WEC) component represents the Leonitus wave power plant that produces electricity from waves. The plant is sized by its installed power <span class="math inline">\(S_{\mathrm{LWEC}}\)</span> [kW], which the optimization determines. The plant is controllable, so in every time step it can produce any power between zero and its installed power:</p>
+<p>The <strong>Leonitus wave energy converter</strong> (WEC) component represents the Leonitus wave power plant that produces electricity from waves. The plant is sized by its installed power <span class="math inline">\(S_{\mathrm{LWEC}}\)</span> [kW], which is the sum of the existing power <span class="math inline">\(S_{\mathrm{LWEC}}^{\mathrm{exist}}\)</span> (if the plant already exists at the site) and the new power <span class="math inline">\(S_{\mathrm{LWEC}}^{\mathrm{new}}\)</span> that the optimization determines. The plant is controllable, so in every time step it can produce any power between zero and its installed power:</p>
 <p><span class="math display">\[
-0 \leq P_{\mathrm{LWEC}}(k) \leq S_{\mathrm{LWEC}} \leq S_{\mathrm{LWEC}}^{\max}.
+0 \leq P_{\mathrm{LWEC}}(k) \leq S_{\mathrm{LWEC}} = S_{\mathrm{LWEC}}^{\mathrm{exist}} + S_{\mathrm{LWEC}}^{\mathrm{new}}, \qquad 0 \leq S_{\mathrm{LWEC}}^{\mathrm{new}} \leq S_{\mathrm{LWEC}}^{\max}.
 \]</span></p>
+<p>The investment is paid only for the new power, while the maintenance and replacement are paid for the whole installed power, existing and new.</p>
+<p>The existing plant is also part of the case without the investment, against which the savings and the payoff period are calculated. In that case, the existing plant produces in every time step the power between zero and its existing power at which the electricity supply is the cheapest, while the import and export stay within the existing grid connection size (see <a href="#sec-egc-grid-connection" class="quarto-xref"><span>Section 4.2.2.1</span></a>): its full power when selling the surplus to the grid pays (but not more than the connection allows to export), only the consumption when the export is not possible (or limited) or its price is negative, and nothing when buying from the grid is cheaper. If the consumption exceeds the existing connection size, the plant covers the difference as far as its power allows. Its electricity is therefore not counted as a saving of the investment.</p>
 <p>Because the production can always be lowered, the plant never makes the problem infeasible when its electricity cannot be used.</p>
 <p>The wave potential of the site is expressed by the <strong>unit price</strong> [€/kW]. One Leonitus plant (19 m x 16 m x 8 m) costs about 1.5 M€ and gives a constant 1 MW at the location Žigljen, i.e.&nbsp;1500 €/kW. The same plant gives a lower constant power at a site with a weaker wave potential (e.g.&nbsp;900 kW, i.e.&nbsp;1667 €/kW) and a higher one at a site with a stronger potential (e.g.&nbsp;1100 kW, i.e.&nbsp;1364 €/kW).</p>
 <p>The classic wave energy converter, sized by its length and a wave power profile, is no longer available. Projects saved with it are opened without it, and the Leonitus WEC is not selected in them.</p>
@@ -1692,8 +1694,8 @@ If such a configuration is optimized, the tool displays an error message and the
 <p><strong>Basic parameters</strong></p>
 <table class="table-striped caption-top table">
 <colgroup>
-<col style="width: 11%">
-<col style="width: 88%">
+<col style="width: 12%">
+<col style="width: 87%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -1705,6 +1707,14 @@ If such a configuration is optimized, the tool displays an error message and the
 <tr class="odd">
 <td style="text-align: left;"><strong>Unit price</strong> <br> [€/kW]</td>
 <td style="text-align: left;">Investment price per kW of installed power, which expresses the wave potential of the site (1500 €/kW at Žigljen). It includes the device, all auxiliary materials, labour (mounting, commissioning, etc.), and financing until full operation.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Leonitus WEC already exists?</strong></td>
+<td style="text-align: left;">Select if a Leonitus WEC already exists at the site. Its existing power is installed without investment, but its maintenance and replacement are paid.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Existing power</strong> <br> [kW]</td>
+<td style="text-align: left;">Installed power of the existing Leonitus WEC. Shown only if the plant already exists. The optimization can add new power to it, up to the maximum new installed power.</td>
 </tr>
 </tbody>
 </table>
@@ -1718,8 +1728,8 @@ If such a configuration is optimized, the tool displays an error message and the
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;"><strong>Maximum installed power</strong> <br> [kW]</td>
-<td style="text-align: left;">Upper limit on the installed power of the Leonitus WEC.</td>
+<td style="text-align: left;"><strong>Maximum new installed power</strong> <br> [kW]</td>
+<td style="text-align: left;">Upper limit on the new installed power of the Leonitus WEC, in addition to the existing power. Set it to 0 to keep only the existing plant.</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><strong>Maintenance price</strong> <br> [€/kW]</td>
@@ -1757,7 +1767,7 @@ If such a configuration is optimized, the tool displays an error message and the
 <tbody>
 <tr class="odd">
 <td style="text-align: left;"><strong>Optimal installed power</strong></td>
-<td style="text-align: left;">The optimal installed power of the Leonitus WEC [kW].</td>
+<td style="text-align: left;">The optimal installed power of the Leonitus WEC, existing and new [kW].</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><strong>Power production profile</strong></td>
@@ -1769,7 +1779,7 @@ If such a configuration is optimized, the tool displays an error message and the
 </tr>
 <tr class="even">
 <td style="text-align: left;"><strong>Investment cost</strong></td>
-<td style="text-align: left;">Unit price multiplied by the installed power [€]. If a subsidy is defined, it is deducted from this cost.</td>
+<td style="text-align: left;">Unit price multiplied by the new installed power [€]. If a subsidy is defined, it is deducted from this cost.</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><strong>Annual maintenance cost</strong></td>
@@ -4253,21 +4263,22 @@ Important
 </div>
 </div>
 <p><strong>Operation of reactors</strong></p>
-<p>The waste treatment process is modelled with a daily time resolution. Reactors are assumed to operate continuously at their full installed capacity, i.e.&nbsp;every reactor treats an amount of waste equal to its size in every hour it is available. Availability is reduced only by planned maintenance and the following heating (start-up) period:</p>
+<p>The waste treatment process is modelled with the electrical time step of 1 hour. Reactors are assumed to operate continuously at their full installed capacity, i.e.&nbsp;every reactor treats an amount of waste equal to its size in every hour it is available. Availability is reduced only by planned maintenance and the following heating (start-up) period:</p>
 <ol type="1">
 <li>At the <strong>maintenance start date</strong>, the reactor stops and treats no waste for the <strong>maintenance duration</strong> (in days).</li>
 <li>On the first day after the maintenance, at the <strong>start time of the reactor</strong> (hour of the day), the reactor starts preheating.</li>
-<li>During the <strong>starting duration</strong> (in hours), the reactor still treats no waste, but it consumes additional electricity – the <strong>starting electricity consumption surge</strong>. The surge is proportional to the reactor size and is modelled with the electrical time step, so it appears as a short peak in electricity consumption.</li>
+<li>During the <strong>starting duration</strong> (in hours), the reactor still treats no waste, but it consumes additional electricity – the <strong>starting electricity consumption surge</strong>. The surge is proportional to the reactor size and appears as a short peak in electricity consumption in the hours of preheating.</li>
 <li>After the preheating, the reactor returns to full operation.</li>
 </ol>
-<p>The maintenance happens on the same date every year of the simulation. If a day is only partially affected by the maintenance (e.g.&nbsp;the day when the preheating ends), the reactor treats proportionally less waste in that day. If the maintenance duration is 0, there is no maintenance and no starting surge.</p>
+<p>The reactor treats no waste from the start of the maintenance until the end of the preheating, i.e.&nbsp;also in the hours between midnight of the first day after the maintenance and the start time of the reactor. The maintenance happens on the same date every year of the simulation. If an hour is only partially affected (e.g.&nbsp;the preheating ends within an hour), the reactor treats proportionally less waste in that hour. If the maintenance duration is 0, there is no maintenance and no starting surge.</p>
+<p>Waste is taken from the <a href="#sec-wss">Waste source and storage</a> daily, while the reactors treat it every hour. The hourly hydrogen and heat of the reactors are averaged over the sampling time for hydrogen and heat.</p>
 <p>The outputs of a reactor are defined with the <strong>process matrix</strong>. Each output (electricity, heat, hydrogen, carbon black, tar, CO<sub>2</sub>) is calculated from the treated amount of waste and its composition (mass fractions of hydrogen, carbon and water defined in the <a href="#sec-wss">Waste source and storage</a> component), e.g.&nbsp;for electricity:</p>
 <p><span class="math display">\[
 P_\mathrm{el} = \dot{m}_\mathrm{waste} \cdot \left( \beta_\mathrm{H2,el}\,\omega_\mathrm{H2} + \beta_\mathrm{C,el}\,\omega_\mathrm{C} + \beta_\mathrm{H2O,el}\,\omega_\mathrm{H2O} \right)
 \]</span></p>
 <p>where <span class="math inline">\(\beta\)</span> are the process coefficients of the reactor and <span class="math inline">\(\omega\)</span> are the mass fractions of the waste.</p>
 <p><strong>Use of produced hydrogen</strong></p>
-<p>Hydrogen from the reactors is compressed and stored in the hydrogen tank, from where it can be used by the <a href="#sec-fc">Fuel cell stack</a> or sold through <a href="#sec-h2sales">H2 sales</a>. If neither of these components is enabled, the hydrogen produced by waste treatment is released into the atmosphere.</p>
+<p>Hydrogen from the reactors is delivered to the low-pressure hydrogen bus (see <a href="#sec-h2storage">Hydrogen storage</a>), from where it can be stored in the hydrogen tank or used directly. It is always non-green, so it can only be used by consumers that accept non-green hydrogen: <a href="#sec-h2sales">H2 sales</a> customers and gas grid injection, the <a href="#sec-fc">Fuel cell stack</a>, <a href="#sec-h2cons">Fixed hydrogen consumption</a> and <a href="#sec-lsale">LOHC sales</a>. Hydrogen from waste cannot be released into the atmosphere, so there must be enough demand for it in every time step (see Troubleshooting).</p>
 <section id="input-parameters-15" class="level4" data-number="4.2.18.1">
 <h4 data-number="4.2.18.1" class="anchored" data-anchor-id="input-parameters-15"><span class="header-section-number">4.2.18.1</span> Input parameters</h4>
 <p><strong>By-product prices</strong></p>
@@ -4358,7 +4369,7 @@ P_\mathrm{el} = \dot{m}_\mathrm{waste} \cdot \left( \beta_\mathrm{H2,el}\,\omega
 </tr>
 <tr class="even">
 <td style="text-align: left;"><strong>Carbon black production</strong> <br> [t/t]</td>
-<td style="text-align: left;">Coefficients <span class="math inline">\(\beta_\mathrm{H2,C}\)</span>, <span class="math inline">\(\beta_\mathrm{C,C}\)</span>, <span class="math inline">\(\beta_\mathrm{H2O,C}\)</span>.</td>
+<td style="text-align: left;">Coefficients <span class="math inline">\(\beta_\mathrm{H2,CB}\)</span>, <span class="math inline">\(\beta_\mathrm{C,CB}\)</span>, <span class="math inline">\(\beta_\mathrm{H2O,CB}\)</span>.</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><strong>Tar production</strong> <br> [t/t]</td>
@@ -4393,11 +4404,11 @@ P_\mathrm{el} = \dot{m}_\mathrm{waste} \cdot \left( \beta_\mathrm{H2,el}\,\omega
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><strong>Hydrogen outlet pressure</strong> <br> [bar]</td>
-<td style="text-align: left;">Pressure of the hydrogen exiting the reactor at nominal conditions, expressed as the difference from atmospheric pressure (barg). It determines the work needed by the hydrogen compressor.</td>
+<td style="text-align: left;">Pressure of the hydrogen exiting the reactor at nominal conditions, expressed as the difference from atmospheric pressure (barg). It determines the work needed by the hydrogen compressor. The pressure of the low-pressure hydrogen bus is the lowest outlet pressure of the electrolysers and of the reactors that produce hydrogen, so a low outlet pressure lowers the bus pressure for all hydrogen sources.</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><strong>Minimum reactor size</strong> <br> [t/day]</td>
-<td style="text-align: left;">Lower limit on the size of the reactor. If this value is greater than zero, <em>Maximal payoff period</em> and <em>Maximum investment</em> parameters are disabled.</td>
+<td style="text-align: left;">Lower limit on the size of the reactor. It cannot be greater than zero together with the <em>Maximal payoff period</em> or <em>Maximum investment</em> limit, because the forced investment cannot guarantee them. In that case the validation reports an error, so either disable the limit or set the minimum size to zero.</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><strong>Maximum reactor size</strong> <br> [t/day]</td>
