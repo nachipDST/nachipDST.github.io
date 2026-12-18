@@ -4,7 +4,7 @@
     "href": "index.html",
     "title": "NACHIP DST",
     "section": "",
-    "text": "Preface\nThis is the documentation for version 1.1.4. (Version history). For download link and other useful information see the main project website.\nThis user manual introduces the Decision Support Tool (DST), a practical and user-friendly solution for planning and sizing investments in integrated energy systems based on green hydrogen technologies. The tool enables users to evaluate how locally available renewable energy and other resources can be optimally converted into green hydrogen and efficiently integrated with electricity, heating, and water networks. By quantifying the costs, revenues, and optimal sizes of every component, it facilitates the monetization of new technologies and supports the calibration of the hydrogen value chain, from energy supply to end use.\nThe DST delivers techno-economic insights, including optimal system configuration, CAPEX/OPEX estimates, and key financial indicators such as NPV, IRR, and ROI. Designed for municipalities, energy planners, development agencies, and investors, the DST supports informed, data-driven decisions for developing cost-effective and future-ready hydrogen hubs.\nKey Features of the DST:",
+    "text": "Preface\nThis is the documentation for version 1.1.5. (Version history). For download link and other useful information see the main project website.\nThis user manual introduces the Decision Support Tool (DST), a practical and user-friendly solution for planning and sizing investments in integrated energy systems based on green hydrogen technologies. The tool enables users to evaluate how locally available renewable energy and other resources can be optimally converted into green hydrogen and efficiently integrated with electricity, heating, and water networks. By quantifying the costs, revenues, and optimal sizes of every component, it facilitates the monetization of new technologies and supports the calibration of the hydrogen value chain, from energy supply to end use.\nThe DST delivers techno-economic insights, including optimal system configuration, CAPEX/OPEX estimates, and key financial indicators such as NPV, IRR, and ROI. Designed for municipalities, energy planners, development agencies, and investors, the DST supports informed, data-driven decisions for developing cost-effective and future-ready hydrogen hubs.\nKey Features of the DST:",
     "crumbs": [
       "Preface"
     ]
@@ -404,7 +404,17 @@
     "href": "09_version_history.html",
     "title": "Version history",
     "section": "",
-    "text": "2026-12-01 v1.1.4 build 006",
+    "text": "2026-12-18 v1.1.5 build 007",
+    "crumbs": [
+      "Version history"
+    ]
+  },
+  {
+    "objectID": "09_version_history.html#v1.1.5-build-007",
+    "href": "09_version_history.html#v1.1.5-build-007",
+    "title": "Version history",
+    "section": "",
+    "text": "feature: new “Leonitus WEC already exists?” checkbox and Existing power [kW] to model the existing plant\nbug: “Check demand data” of fixed hydrogen consumption, browsing for custom profiles and other dialogs of the components failed with an error, because the dialog and logging services of the component were created only after a calculated value (hydrogen bus pressure, compressor power) was refreshed",
     "crumbs": [
       "Version history"
     ]
@@ -413,8 +423,8 @@
     "objectID": "09_version_history.html#v1.1.4-build-006",
     "href": "09_version_history.html#v1.1.4-build-006",
     "title": "Version history",
-    "section": "",
-    "text": "feature: waste treatment reactors operate at the electrical time step (1 h) instead of daily; maintenance, preheating and the starting surge are placed in the exact hours, and the hourly hydrogen and heat of the reactors are averaged over the hydrogen and heat sampling time\nfeature: validation of the minimal obligatory operation of waste treatment reactors: existing and minimal reactor sizes must have enough available waste, enough waste storage capacity and enough demand for non-green hydrogen\nfeature: new look in the NACHIP colours: navy sidebar and menu bar, “Step 1/2/3” section titles with short hints, a centered welcome screen, and the scenario name, a summary and striped tables on the results page\nfeature: opening a project shows its first scenario, and new and duplicated scenarios open right away; deleting the scenario on screen switches to another scenario, and a project without scenarios shows an “Add new scenario” button\nfeature: solved scenarios have a “View results” button and a note that their inputs are locked (duplicate the scenario to try other inputs)\nfeature: “Reset Zoom” in charts fits the y axis to the visible series only (series hidden in the legend are ignored), up to 105 % of the largest value\nbug: hydrogen produced by waste treatment reactors was repeated from daily values instead of following the reactor operation in the hydrogen and heat balances and in the results\nbug: the application kept running in the background after an open project was closed, because the exit prompt was called again while the application was closing\ndocs: user manual of the waste treatment plant updated (hourly operation, use of produced hydrogen, hydrogen outlet pressure, minimum reactor size)\nbuild: the release workflow of the NACHIP branch runs only for pull requests into NACHIP and builds only NACHIP DST; HyEfRe DST is built by the workflow of the HYEFRE branch",
+    "section": "2026-12-01 v1.1.4 build 006",
+    "text": "2026-12-01 v1.1.4 build 006\n\nfeature: waste treatment reactors operate at the electrical time step (1 h) instead of daily; maintenance, preheating and the starting surge are placed in the exact hours, and the hourly hydrogen and heat of the reactors are averaged over the hydrogen and heat sampling time\nfeature: validation of the minimal obligatory operation of waste treatment reactors: existing and minimal reactor sizes must have enough available waste, enough waste storage capacity and enough demand for non-green hydrogen\nfeature: new look in the NACHIP colours: navy sidebar and menu bar, “Step 1/2/3” section titles with short hints, a centered welcome screen, and the scenario name, a summary and striped tables on the results page\nfeature: opening a project shows its first scenario, and new and duplicated scenarios open right away; deleting the scenario on screen switches to another scenario, and a project without scenarios shows an “Add new scenario” button\nfeature: solved scenarios have a “View results” button and a note that their inputs are locked (duplicate the scenario to try other inputs)\nfeature: “Reset Zoom” in charts fits the y axis to the visible series only (series hidden in the legend are ignored), up to 105 % of the largest value\nbug: hydrogen produced by waste treatment reactors was repeated from daily values instead of following the reactor operation in the hydrogen and heat balances and in the results\nbug: the application kept running in the background after an open project was closed, because the exit prompt was called again while the application was closing\ndocs: user manual of the waste treatment plant updated (hourly operation, use of produced hydrogen, hydrogen outlet pressure, minimum reactor size)\nbuild: the release workflow of the NACHIP branch runs only for pull requests into NACHIP and builds only NACHIP DST; HyEfRe DST is built by the workflow of the HYEFRE branch",
     "crumbs": [
       "Version history"
     ]
